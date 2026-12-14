@@ -72,3 +72,7 @@ jobs:
         run: |
           docker run --rm --pull always "$IMAGE_NAME" \
             /bin/bash -c "named-checkzone adminakademia.lan /etc/bind/db.adminakademia.lan"
+
+      - name: Wylogowanie z Docker Hub
+        if: always()
+        run: docker logout
